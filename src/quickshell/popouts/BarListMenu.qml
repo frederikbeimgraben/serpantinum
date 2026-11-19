@@ -182,9 +182,39 @@ PanelWindow {
         }
     }
 
+    function surfaceRect(item, box) {
+        const sc = item.scale;
+        let ox = item.width / 2;
+        let oy = item.height / 2;
+        const o = item.transformOrigin;
+        if (o === Item.Top) oy = 0;
+        else if (o === Item.Bottom) oy = item.height;
+        else if (o === Item.Left) ox = 0;
+        else if (o === Item.Right) ox = item.width;
+        return {
+            x: item.x + ox * (1 - sc),
+            y: item.y + oy * (1 - sc),
+            w: item.width * sc,
+            h: item.height * sc,
+            r: [box.topLeftRadius * sc, box.topRightRadius * sc, box.bottomRightRadius * sc, box.bottomLeftRadius * sc]
+        };
+    }
+
     Item {
         id: rootContainer
         anchors.fill: parent
+
+        // The surface draws the fill, the blur and the fillets to the bar,
+        // as in TrayBase.qml. The box below is transparent.
+        AttachedSurface {
+            rects: menuContainer.animProgress > 0.001 ? [menuWindow.surfaceRect(menuContainer, menuBox)] : []
+            visible: rects.length > 0
+            opacity: menuContainer.opacity
+            kind: "barmenu"
+            attachTo: menuWindow.isSolid ? ["bar"] : []
+            publishShape: menuWindow.isSolid
+            filletRadius: menuWindow.cornerRadius
+        }
 
         Item {
             id: menuContainer
@@ -196,8 +226,6 @@ PanelWindow {
                     easing.type: Easing.OutCubic
                 }
             }
-
-            property real dynamicCornerRadius: menuWindow.isSolid ? Math.max(0, Math.min(menuWindow.cornerRadius, (menuWindow.isSideBar ? width : height))) : 0
 
             x: {
                 if (menuWindow.isSolid) {
@@ -238,43 +266,10 @@ PanelWindow {
                 return menuWindow.alignBottom ? Item.Bottom : Item.Top;
             }
 
-            GlassFillets {
-                id: rootFillets
-                card: menuBox
-                filletRadius: (menuWindow.isSolid && menuContainer.dynamicCornerRadius > 0.5) ? menuContainer.dynamicCornerRadius : 0
-                filletDir: menuWindow.isSideBar
-                    ? (menuWindow.alignRight ? Qt.vector2d(1, 0) : Qt.vector2d(-1, 0))
-                    : (menuWindow.alignBottom ? Qt.vector2d(0, 1) : Qt.vector2d(0, -1))
-            }
-
-            ShaderEffect {
-                visible: menuWindow.isSolid && menuContainer.dynamicCornerRadius > 0.5
-                x: menuWindow.isSideBar ? (menuWindow.alignRight ? (parent.width - menuContainer.dynamicCornerRadius) : 0) : -menuContainer.dynamicCornerRadius
-                y: menuWindow.isSideBar ? -menuContainer.dynamicCornerRadius : (menuWindow.alignBottom ? (parent.height - menuContainer.dynamicCornerRadius) : 0)
-                width: menuContainer.dynamicCornerRadius
-                height: menuContainer.dynamicCornerRadius
-                property vector2d itemSize: Qt.vector2d(width, height)
-                property real cornerIndex: menuWindow.isSideBar ? (menuWindow.alignRight ? 3.0 : 2.0) : (menuWindow.alignBottom ? 3.0 : 1.0)
-                property color color: Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
-                fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/ui/corner_cutout.frag.qsb"
-            }
-
-            ShaderEffect {
-                visible: menuWindow.isSolid && menuContainer.dynamicCornerRadius > 0.5
-                x: menuWindow.isSideBar ? (menuWindow.alignRight ? (parent.width - menuContainer.dynamicCornerRadius) : 0) : parent.width
-                y: menuWindow.isSideBar ? parent.height : (menuWindow.alignBottom ? (parent.height - menuContainer.dynamicCornerRadius) : 0)
-                width: menuContainer.dynamicCornerRadius
-                height: menuContainer.dynamicCornerRadius
-                property vector2d itemSize: Qt.vector2d(width, height)
-                property real cornerIndex: menuWindow.isSideBar ? (menuWindow.alignRight ? 1.0 : 0.0) : (menuWindow.alignBottom ? 2.0 : 0.0)
-                property color color: Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
-                fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/ui/corner_cutout.frag.qsb"
-            }
-
             Rectangle {
                 id: menuBox
                 anchors.fill: parent
-                color: Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
+                color: "transparent"
                 radius: menuWindow.cornerRadius
                 readonly property bool flatCorners: menuWindow.isSolid
                 topLeftRadius: (flatCorners && (menuWindow.isSideBar ? !menuWindow.alignRight : !menuWindow.alignBottom)) ? 0 : menuWindow.cornerRadius
@@ -282,17 +277,6 @@ PanelWindow {
                 bottomLeftRadius: (flatCorners && (menuWindow.isSideBar ? !menuWindow.alignRight : menuWindow.alignBottom)) ? 0 : menuWindow.cornerRadius
                 bottomRightRadius: (flatCorners && (menuWindow.isSideBar ? menuWindow.alignRight : menuWindow.alignBottom)) ? 0 : menuWindow.cornerRadius
                 clip: true
-
-                WallpaperBlur {
-                    z: -1
-                    anchors.fill: parent
-                    topLeftRadius: parent.topLeftRadius
-                    topRightRadius: parent.topRightRadius
-                    bottomLeftRadius: parent.bottomLeftRadius
-                    bottomRightRadius: parent.bottomRightRadius
-                    filletRadius: rootFillets.filletRadius
-                    filletDir: rootFillets.filletDir
-                }
 
                 HoverHandler {
                     id: menuHover

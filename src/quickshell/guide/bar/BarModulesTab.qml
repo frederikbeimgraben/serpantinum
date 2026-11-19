@@ -7,6 +7,7 @@ import "modules"
 BarModulesSettings {
     id: barModulesRoot
     subTabIndex: 1
+    deferredStages: 17
 
     function inView(item) {
         if (!item || !visible) return false;
@@ -50,39 +51,107 @@ BarModulesSettings {
 
             BarMenuCard { tab: barModulesRoot }
 
-            BarWorkspacesCard { tab: barModulesRoot }
+            Loader {
+                Layout.fillWidth: true
+                active: barModulesRoot.deferredStage >= 1
+                sourceComponent: BarWorkspacesCard { tab: barModulesRoot }
+            }
 
-            BarTimeDateCard { tab: barModulesRoot }
+            Loader {
+                Layout.fillWidth: true
+                active: barModulesRoot.deferredStage >= 2
+                sourceComponent: BarTimeDateCard { tab: barModulesRoot }
+            }
 
-            BarVisualizerCard { tab: barModulesRoot }
+            Loader {
+                Layout.fillWidth: true
+                active: barModulesRoot.deferredStage >= 3
+                sourceComponent: BarVisualizerCard { tab: barModulesRoot }
+            }
 
-            BarSysmonCard { tab: barModulesRoot }
+            Loader {
+                Layout.fillWidth: true
+                active: barModulesRoot.deferredStage >= 4
+                sourceComponent: BarSysmonCard { tab: barModulesRoot }
+            }
 
-            BarBatteryCard { tab: barModulesRoot }
+            Loader {
+                Layout.fillWidth: true
+                active: barModulesRoot.deferredStage >= 5
+                sourceComponent: BarBatteryCard { tab: barModulesRoot }
+            }
 
-            BarNetworkCard { tab: barModulesRoot }
+            Loader {
+                Layout.fillWidth: true
+                active: barModulesRoot.deferredStage >= 6
+                sourceComponent: BarNetworkCard { tab: barModulesRoot }
+            }
 
-            BarLidCard { tab: barModulesRoot }
+            Loader {
+                Layout.fillWidth: true
+                active: barModulesRoot.deferredStage >= 7
+                sourceComponent: BarLidCard { tab: barModulesRoot }
+            }
 
-            BarPhoneCard { tab: barModulesRoot }
+            Loader {
+                Layout.fillWidth: true
+                active: barModulesRoot.deferredStage >= 8
+                sourceComponent: BarPhoneCard { tab: barModulesRoot }
+            }
 
-            BarGatusCard { tab: barModulesRoot }
+            Loader {
+                Layout.fillWidth: true
+                active: barModulesRoot.deferredStage >= 9
+                sourceComponent: BarGatusCard { tab: barModulesRoot }
+            }
 
-            BarColorpickCard { tab: barModulesRoot }
+            Loader {
+                Layout.fillWidth: true
+                active: barModulesRoot.deferredStage >= 10
+                sourceComponent: BarColorpickCard { tab: barModulesRoot }
+            }
 
-            BarPrivacyCard { tab: barModulesRoot }
+            Loader {
+                Layout.fillWidth: true
+                active: barModulesRoot.deferredStage >= 11
+                sourceComponent: BarPrivacyCard { tab: barModulesRoot }
+            }
 
-            BarBtbatCard { tab: barModulesRoot }
+            Loader {
+                Layout.fillWidth: true
+                active: barModulesRoot.deferredStage >= 12
+                sourceComponent: BarBtbatCard { tab: barModulesRoot }
+            }
 
-            BarVpnCard { tab: barModulesRoot }
+            Loader {
+                Layout.fillWidth: true
+                active: barModulesRoot.deferredStage >= 13
+                sourceComponent: BarVpnCard { tab: barModulesRoot }
+            }
 
-            BarBluetoothCard { tab: barModulesRoot }
+            Loader {
+                Layout.fillWidth: true
+                active: barModulesRoot.deferredStage >= 14
+                sourceComponent: BarBluetoothCard { tab: barModulesRoot }
+            }
 
-            BarVolumeCard { tab: barModulesRoot }
+            Loader {
+                Layout.fillWidth: true
+                active: barModulesRoot.deferredStage >= 15
+                sourceComponent: BarVolumeCard { tab: barModulesRoot }
+            }
 
-            BarKeyboardCard { tab: barModulesRoot }
+            Loader {
+                Layout.fillWidth: true
+                active: barModulesRoot.deferredStage >= 16
+                sourceComponent: BarKeyboardCard { tab: barModulesRoot }
+            }
 
-            BarMediaCard { tab: barModulesRoot }
+            Loader {
+                Layout.fillWidth: true
+                active: barModulesRoot.deferredStage >= 17
+                sourceComponent: BarMediaCard { tab: barModulesRoot }
+            }
         }
     }
 }

@@ -9,12 +9,10 @@ import Quickshell.Services.SystemTray
 import Quickshell.Services.UPower
 import "../../../reusables"
 import "../../../"
+import "../../"
 
-Item {
+BarFaceBase {
     id: root
-
-    property var module: null
-    property var widget: module
 
     // Another face can show its own source in the look of the battery, see
     // PhoneFace.qml. The source gives capacity (0 to 100), charging, icon and
@@ -30,29 +28,6 @@ Item {
         if (root.isPreview) return;
         if (root.source) root.activated(item);
         else ShellBus.send("toggle", "system", "");
-    }
-
-    property string orientation: (activeTarget && activeTarget.orientation !== undefined) ? activeTarget.orientation : "horizontal"
-    readonly property bool isVertical: orientation === "vertical"
-
-    readonly property var activeTarget: widget || module
-    readonly property bool isCompact: activeTarget ? activeTarget.isCompact : false
-    readonly property var barWindow: activeTarget ? activeTarget.barWindow : null
-    readonly property bool isPreview: activeTarget ? Boolean(activeTarget.isPreview) : false
-
-    function s(val) {
-        if (barWindow && typeof barWindow.s === "function") return barWindow.cs(val);
-        if (activeTarget && typeof activeTarget.s === "function") return activeTarget.s(val);
-        if (typeof Scaler !== "undefined" && typeof Scaler.s === "function") return Math.round(Scaler.s(val));
-        return val;
-    }
-
-    property int configRevision: 0
-
-    Connections {
-        target: (typeof Config !== "undefined") ? Config : null
-        function onSettingsLoaded() { root.configRevision++; }
-        function onRawSettingsChanged() { root.configRevision++; }
     }
 
     property string batStyle: {
