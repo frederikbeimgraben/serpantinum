@@ -30,4 +30,12 @@ QtObject {
         if (entry.workingDirectory) ctx.workingDirectory = entry.workingDirectory;
         Quickshell.execDetached(ctx);
     }
+
+    // Starts a shell command line, such as a command from the settings, in
+    // a scope of its own.
+    function launchCommand(commandLine) {
+        const line = String(commandLine || "").trim();
+        if (line === "") return;
+        Quickshell.execDetached({ command: ["sh", "-c", root.scopeWrapper, "sh", "sh", "-c", line] });
+    }
 }

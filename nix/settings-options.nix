@@ -62,6 +62,8 @@ let
     wifiStyle = mkOpt (types.enum [ "button" "text" ]) "Network module display style.";
     wifiShowIcon = mkOpt types.bool "Show the network signal icon.";
     wifiShowName = mkOpt types.bool "Show the connected network name.";
+    netSettingsButton = mkOpt types.bool "Show a settings button in the network panel.";
+    netSettingsCommand = mkOpt types.str "Command that the settings button of the network panel starts.";
     btStyle = mkOpt (types.enum [ "button" "text" ]) "Bluetooth module display style.";
     btShowIcon = mkOpt types.bool "Show the Bluetooth status icon.";
     btShowName = mkOpt types.bool "Show the connected Bluetooth device name.";

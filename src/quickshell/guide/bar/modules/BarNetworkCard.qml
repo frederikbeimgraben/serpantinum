@@ -70,4 +70,54 @@ BarModuleCard {
             }
         }
     }
+
+    SettingsRow {
+        rootObj: card.rootObj
+        settingId: "bar_net_settings_button"
+        searchKeywords: "network wifi ethernet bluetooth panel settings button connection editor"
+        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+        icon: "󰒓"
+        title: I18n.t("guide.bar.wifi.settings_button.title", "Settings button")
+        description: I18n.t("guide.bar.wifi.settings_button.desc", "Show a button in the network panel that opens the network settings")
+
+        Toggle {
+            Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+            checked: card.tab.netSettingsButton
+            accentColor: ThemeBackend.mauve
+            baseColor: ThemeBackend.surface1
+            handleColor: ThemeBackend.crust
+            handleOffColor: ThemeBackend.text
+            onToggled: function(c) {
+                card.tab.setNetSettingsButton(c);
+            }
+        }
+    }
+
+    SettingsRow {
+        rootObj: card.rootObj
+        settingId: "bar_net_settings_command"
+        searchKeywords: "network wifi settings command program app connection editor"
+        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+        icon: "󰆍"
+        title: I18n.t("guide.bar.wifi.settings_command.title", "Settings command")
+        description: I18n.t("guide.bar.wifi.settings_command.desc", "Command that the settings button of the network panel starts")
+
+        Input {
+            Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+            implicitWidth: card.rootObj.s(240)
+            implicitHeight: card.rootObj.s(32)
+            text: card.tab.netSettingsCommand
+            placeholderText: "nm-connection-editor"
+            baseColor: ThemeBackend.surface0
+            accentColor: ThemeBackend.mauve
+            textColor: ThemeBackend.text
+            subTextColor: ThemeBackend.subtext0
+            borderColor: Qt.alpha(ThemeBackend.surface2, 0.6)
+            cornerRadius: ThemeBackend.borderRadius
+            fontPixelSize: card.rootObj.s(11)
+            onAccepted: function(finalText) {
+                card.tab.setNetSettingsCommand(finalText);
+            }
+        }
+    }
 }

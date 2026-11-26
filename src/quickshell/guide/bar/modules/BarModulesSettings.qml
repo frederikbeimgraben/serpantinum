@@ -165,6 +165,18 @@ GuideTab {
         return true;
     }
 
+    property bool netSettingsButton: {
+        let bs = Config.getSetting("bar", {});
+        if (bs && bs.netSettingsButton !== undefined) return Boolean(bs.netSettingsButton);
+        return true;
+    }
+
+    property string netSettingsCommand: {
+        let bs = Config.getSetting("bar", {});
+        if (bs && typeof bs.netSettingsCommand === "string") return bs.netSettingsCommand;
+        return "nm-connection-editor";
+    }
+
     property string btStyle: {
         let bs = Config.getSetting("bar", {});
         if (bs && bs.btStyle) return bs.btStyle;
@@ -536,6 +548,9 @@ GuideTab {
         } else {
             barModulesRoot.wifiShowName = true;
         }
+
+        barModulesRoot.netSettingsButton = (bs && bs.netSettingsButton !== undefined) ? Boolean(bs.netSettingsButton) : true;
+        barModulesRoot.netSettingsCommand = (bs && typeof bs.netSettingsCommand === "string") ? bs.netSettingsCommand : "nm-connection-editor";
 
         if (bs && bs.btStyle) {
             barModulesRoot.btStyle = bs.btStyle;
@@ -928,6 +943,21 @@ GuideTab {
         barModulesRoot.wifiShowName = val;
         let current = Config.getSetting("bar", {});
         current.wifiShowName = val;
+        Config.setSetting("bar", current);
+    }
+
+    function setNetSettingsButton(val) {
+        barModulesRoot.netSettingsButton = val;
+        let current = Config.getSetting("bar", {});
+        current.netSettingsButton = val;
+        Config.setSetting("bar", current);
+    }
+
+    function setNetSettingsCommand(commandLine) {
+        let line = String(commandLine || "").trim();
+        barModulesRoot.netSettingsCommand = line;
+        let current = Config.getSetting("bar", {});
+        current.netSettingsCommand = line;
         Config.setSetting("bar", current);
     }
 

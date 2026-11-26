@@ -623,6 +623,14 @@
           "title": "Show name",
           "desc": "Display the network SSID or connection status text"
         },
+        "settings_button": {
+          "title": "Settings button",
+          "desc": "Show a button in the network panel that opens the network settings"
+        },
+        "settings_command": {
+          "title": "Settings command",
+          "desc": "Command that the settings button of the network panel starts"
+        },
         "style": {
           "title": "Style",
           "desc": "Choose the visual appearance of the network module",
@@ -1761,7 +1769,8 @@
     "actions": {
       "unpair": "Unpair",
       "scan": "Scan",
-      "sign_in": "Sign in"
+      "sign_in": "Sign in",
+      "settings": "Network settings"
     }
   },
   "notifications": {

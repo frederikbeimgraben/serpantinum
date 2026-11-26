@@ -224,4 +224,81 @@ Item {
             }
         }
     }
+
+    // Opens the network settings of the system. The command and the button
+    // itself are settings of the network module of the bar.
+    Item {
+        id: settingsButton
+        z: 100
+
+        readonly property var barSettings: {
+            void Config.rawSettings;
+            return Config.getSetting("bar", {}) || {};
+        }
+        readonly property bool wanted: barSettings.netSettingsButton !== false
+        readonly property string commandLine: typeof barSettings.netSettingsCommand === "string"
+            ? barSettings.netSettingsCommand.trim()
+            : "nm-connection-editor"
+
+        visible: window.visible && wanted && commandLine !== ""
+        opacity: window.easeOut(window.animWin(window.introState, 0.25, 0.50))
+        scale: window.easeBack(window.animWin(window.introState, 0.25, 0.50))
+
+        width: window.s(42)
+        height: width
+        x: window.s(24)
+        y: parent.height - window.s(24) - height
+
+        Rectangle {
+            anchors.fill: parent
+            anchors.topMargin: window.s(2)
+            anchors.bottomMargin: -window.s(2)
+            radius: width / 2
+            color: Qt.rgba(0, 0, 0, 0.16)
+            visible: !settingsGlass.active
+            z: -1
+        }
+
+        Rectangle {
+            anchors.fill: parent
+            radius: width / 2
+
+            scale: settingsMa.pressed ? 0.95 : (settingsMa.containsMouse ? 1.05 : 1.0)
+            Behavior on scale { enabled: window.visible; NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+
+            color: settingsGlass.active ? "transparent" : Qt.alpha(settingsMa.containsMouse ? Qt.lighter(ThemeBackend.base, 1.6) : Qt.lighter(ThemeBackend.base, 1.3), ThemeBackend.elementOpacity)
+            Behavior on color { enabled: window.visible; ColorAnimation { duration: 250 } }
+
+            GlassFill {
+                id: settingsGlass
+                anchors.fill: parent
+                radius: parent.radius
+                shadow: 1
+                tintColor: ThemeBackend.surface0
+                tintAmount: 0.3
+                press: settingsMa.pressed ? 0.8 : (settingsMa.containsMouse ? 0.25 : 0)
+                Behavior on press { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+            }
+
+            Text {
+                anchors.centerIn: parent
+                font.family: ThemeBackend.fontFamily
+                font.pixelSize: window.s(20)
+                color: settingsGlass.active ? ThemeBackend.text : ThemeBackend.subtext0
+                text: "󰒓"
+            }
+
+            MouseArea {
+                id: settingsMa
+                anchors.fill: parent
+                enabled: window.visible
+                hoverEnabled: window.visible
+                cursorShape: Qt.PointingHandCursor
+                onClicked: {
+                    AppLauncher.launchCommand(settingsButton.commandLine);
+                    ShellBus.send("close", "", "");
+                }
+            }
+        }
+    }
 }
