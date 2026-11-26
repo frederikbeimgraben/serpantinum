@@ -3,3 +3,4 @@ NotificationPositionRow 1.0 NotificationPositionRow.qml
 NotificationsBehaviorSection 1.0 NotificationsBehaviorSection.qml
 NotificationsSoundSection 1.0 NotificationsSoundSection.qml
 NotificationsCodeSection 1.0 NotificationsCodeSection.qml
+NotificationsTimeoutSection 1.0 NotificationsTimeoutSection.qml

@@ -136,6 +136,8 @@ GuideTab {
     readonly property var vpnStyles: BarModuleRegistry.variantList("vpn")
     readonly property var volStyles: BarModuleRegistry.variantList("vol")
     readonly property var kbStyles: BarModuleRegistry.variantList("kb")
+    readonly property var sysmonStyles: BarModuleRegistry.variantList("sysmon")
+    readonly property var mediaStyles: BarModuleRegistry.variantList("media")
 
     property string menuStyle: {
         let bs = Config.getSetting("bar", {});
@@ -392,6 +394,12 @@ GuideTab {
         let bs = Config.getSetting("bar", {});
         if (bs && bs.mediaHideWhenIdle !== undefined) return Boolean(bs.mediaHideWhenIdle);
         return false;
+    }
+
+    property string mediaStyle: {
+        let bs = Config.getSetting("bar", {});
+        if (bs && bs.mediaStyle) return bs.mediaStyle;
+        return "classic";
     }
 
     property string batStyle: {
@@ -722,6 +730,7 @@ GuideTab {
         }
 
         barModulesRoot.mediaHideWhenIdle = (bs && bs.mediaHideWhenIdle !== undefined) ? Boolean(bs.mediaHideWhenIdle) : false;
+        barModulesRoot.mediaStyle = (bs && bs.mediaStyle) ? bs.mediaStyle : "classic";
 
         if (!barModulesRoot.batShowPercent && !barModulesRoot.batShowIcon) {
             barModulesRoot.batShowIcon = true;
@@ -1217,6 +1226,13 @@ GuideTab {
         barModulesRoot.mediaHideWhenIdle = val;
         let current = Config.getSetting("bar", {});
         current.mediaHideWhenIdle = val;
+        Config.setSetting("bar", current);
+    }
+
+    function setMediaStyle(styleName) {
+        barModulesRoot.mediaStyle = styleName;
+        let current = Config.getSetting("bar", {});
+        current.mediaStyle = styleName;
         Config.setSetting("bar", current);
     }
 
